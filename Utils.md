@@ -10,7 +10,7 @@ It is stored in `/tmp/smsApi.countries.json`
 ### Get the country object for a lang
 
 ```javascript
-const country = await api.utils.countries.get('russia');
+const country: ICountry = await api.utils.countries.get('russia');
 console.log(country);
 
 /*
@@ -28,7 +28,7 @@ console.log(country);
 ### Get the country id for a lang
 
 ```javascript
-const id = await api.utils.countries.toNumber('russia');
+const id: number = await api.utils.countries.toNumber('russia');
 console.log(id);
 
 /*
@@ -46,7 +46,7 @@ console.log(id);
 ## Wait for code
 
 ```javascript
-api.getNumber({ service: 'go', country: 'france' }).then(async number => {
+api.getNumber({ service: 'go', country: 'france' }).then(async number: INumber => {
   /** do your stuff with number.phoneNumber (example writing in the field) **/
   await api.setStatus({ id: number.activationId, status: EActivationSetStatus.Sent });
   try {
