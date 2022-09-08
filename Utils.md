@@ -65,3 +65,4 @@ api.getNumber({ service: 'go', country: 'france' }).then(async number => {
 | Parameter | Type     | Description                |
 | :-------- | :------- | :------------------------- |
 | `id` | `string` / `number` | **Required**. The id of the activation number |
+| `tries` | `number` | **Optionnal**. Number of tries in seconds before it throws "EXPIRED". Default: 180 (3 minutes) |
