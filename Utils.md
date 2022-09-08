@@ -50,12 +50,18 @@ api.getNumber({ service: 'go', country: 'france' }).then(async number => {
   /** do your stuff with number.phoneNumber (example writing in the field) **/
   await api.setStatus({ id: number.activationId, status: EActivationSetStatus.Sent });
   try {
+
     const code = await api.utils.waitForCode(number.activationId);
+
     /** do your stuff with the code **/
     await api.setStatus({ id: number.activationId, status: EActivationSetStatus.Success });
   } catch(err) {
     console.error(err);
-    await api.setStatus({ id: number.activationId, status: EActivationSetStatus.Failed});
+    await api.setStatus({ id: number.activationId, status: EActivationSetStatus.Failed });
   }
 }).catch(error => console.error);
 ```
+
+| Parameter | Type     | Description                |
+| :-------- | :------- | :------------------------- |
+| `id` | `string` / `number` | **Required**. The id of the activation number |
